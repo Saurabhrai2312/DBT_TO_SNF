@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: int_product_category_metrics
+    description: "Category-level pricing, inventory, and launch benchmarks derived from the product catalog."
+    columns:
+      - name: product_category
+        description: "Product category."
+        tests:
+          - not_null
+          - unique
+      - name: category_product_count
+        description: "Number of products in the category."
+      - name: avg_unit_price
+        description: "Average unit price for products in the category."
+      - name: avg_cost_price
+        description: "Average cost price for products in the category."
+      - name: avg_margin_amount
+        description: "Average absolute margin amount for the category."
+      - name: avg_margin_pct
+        description: "Average margin percentage for the category."
+      - name: avg_rating
+        description: "Average product rating for the category."
+      - name: total_stock_quantity
+        description: "Total stock quantity across products in the category."
+      - name: latest_launch_date
+        description: "Most recent product launch date in the category."
+  - name: int_orders_enriched
+    description: "Order-level analytics base combining orders, customer attributes, review signals, and category benchmarks."
+    columns:
+      - name: order_id
+        description: "Order identifier."
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Customer name from the order."
+      - name: product_category
+        description: "Ordered product category."
+      - name: order_amount
+        description: "Order amount."
+      - name: order_status
+        description: "Normalized order status."
+      - name: review_score
+        description: "Average review score when reviews exist for the order."
+      - name: review_count
+        description: "Number of reviews associated with the order."
+      - name: has_review
+        description: "Whether the order has an associated review."
+      - name: is_completed_order
+        description: "Whether the order completed successfully."
+      - name: is_cancelled_order
+        description: "Whether the order was cancelled."
+  - name: int_customer_order_metrics
+    description: "Customer-level behavioral metrics aggregated from enriched orders."
+    columns:
+      - name: customer_name
+        description: "Customer name."
+        tests:
+          - not_null
+          - unique
+      - name: total_orders
+        description: "Total number of orders placed by the customer."
+      - name: total_revenue
+        description: "Total order revenue from the customer."
+      - name: avg_order_value
+        description: "Average order value."
+      - name: completed_orders
+        description: "Count of completed orders."
+      - name: cancelled_orders
+        description: "Count of cancelled orders."
+      - name: completion_rate
+        description: "Share of orders with completed status."
+      - name: review_count
+        description: "Count of reviewed orders."
+      - name: avg_review_score
+        description: "Average review score."
+      - name: reviewed_order_count
+        description: "Count of orders that received at least one review."
+      - name: customer_segment
+        description: "Derived customer segment based on spend and order frequency."

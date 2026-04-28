@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: stg_customer_details
+    description: "Standardized customer profile records from CUSTOMER_DETAILS."
+    columns:
+      - name: customer_name
+        description: "Customer name from the raw source."
+        tests:
+          - not_null
+      - name: email
+        description: "Customer email address."
+        tests:
+          - not_null
+      - name: age
+        description: "Customer age."
+      - name: gender
+        description: "Customer gender."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Male', 'Female']
+      - name: city
+        description: "Customer city."
+      - name: state
+        description: "Customer state."
+      - name: membership_tier
+        description: "Customer membership tier."
+      - name: signup_date
+        description: "Customer signup date."
+      - name: lifetime_orders
+        description: "Total lifetime order count."
+      - name: credit_score
+        description: "Customer credit score."
+  - name: stg_customer_sales
+    description: "Standardized customer sales records from CUSTOMER_SALES."
+    columns:
+      - name: customer_id
+        description: "Customer identifier from the raw source."
+        tests:
+          - not_null
+      - name: customer_name
+        description: "Customer name associated with the sale."
+      - name: region
+        description: "Sales region."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['North', 'South', 'East', 'West']
+      - name: product
+        description: "Product name."
+      - name: sale_amount
+        description: "Sale amount."
+      - name: sale_date
+        description: "Date of sale."
+      - name: status
+        description: "Sale status."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Completed', 'Pending', 'Cancelled', 'Shipped']
+  - name: stg_order_reviews
+    description: "Standardized order review records from ORDER_REVIEWS."
+    columns:
+      - name: review_id
+        description: "Review identifier."
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Associated order identifier."
+      - name: customer_name
+        description: "Customer name associated with the review."
+      - name: review_score
+        description: "Numeric review score."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+      - name: review_text
+        description: "Free-text review content."
+      - name: review_date
+        description: "Review submission date."
+      - name: helpful_votes
+        description: "Helpful vote count."
+      - name: verified_purchase
+        description: "Whether the review came from a verified purchase."
+  - name: stg_product_catalog
+    description: "Standardized product master records from PRODUCT_CATALOG."
+    columns:
+      - name: product_id
+        description: "Product identifier."
+        tests:
+          - not_null
+          - unique
+      - name: product_name
+        description: "Product name."
+      - name: product_category
+        description: "Product category."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Electronics', 'Home & Garden', 'Sports', 'Clothing', 'Books']
+      - name: brand
+        description: "Product brand."
+      - name: unit_price
+        description: "Unit sale price."
+      - name: cost_price
+        description: "Unit cost."
+      - name: supplier
+        description: "Supplier name."
+      - name: stock_quantity
+        description: "Available stock quantity."
+      - name: rating
+        description: "Product rating."
+      - name: launch_date
+        description: "Product launch date."
+  - name: stg_sample_orders
+    description: "Standardized order records from SAMPLE_ORDERS."
+    columns:
+      - name: order_id
+        description: "Order identifier."
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Customer name associated with the order."
+      - name: product_category
+        description: "Ordered product category."
+      - name: order_amount
+        description: "Total order amount."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Order date."
+      - name: region
+        description: "Order region."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['North', 'South', 'East', 'West']
+      - name: status
+        description: "Order status."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Completed', 'Pending', 'Cancelled', 'Shipped']

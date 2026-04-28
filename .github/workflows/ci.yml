@@ -1,0 +1,45 @@
+name: dbt-ci
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install dbt-snowflake
+
+      - name: Create CI profile
+        run: |
+          mkdir -p ~/.dbt
+          cat <<'EOF' > ~/.dbt/profiles.yml
+          dbt_to_snf:
+            target: ci
+            outputs:
+              ci:
+                type: snowflake
+                account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'placeholder') }}"
+                user: "{{ env_var('SNOWFLAKE_USER', 'placeholder') }}"
+                password: "{{ env_var('SNOWFLAKE_PASSWORD', 'placeholder') }}"
+                role: "{{ env_var('SNOWFLAKE_ROLE', '') }}"
+                database: "{{ env_var('SNOWFLAKE_DATABASE', 'placeholder') }}"
+                warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'placeholder') }}"
+                schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'PUBLIC') }}"
+                threads: 4
+                client_session_keep_alive: false
+          EOF
+
+      - name: Parse project
+        run: dbt parse

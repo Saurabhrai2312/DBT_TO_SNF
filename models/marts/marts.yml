@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: mart_customer_analytics
+    description: "Analytics-ready customer mart with profile, order, and review metrics for segmentation and BI."
+    columns:
+      - name: customer_name
+        description: "Customer name."
+        tests:
+          - not_null
+          - unique
+      - name: email
+        description: "Customer email address."
+      - name: membership_tier
+        description: "Customer membership tier."
+      - name: total_orders
+        description: "Orders observed in the order dataset."
+      - name: total_revenue
+        description: "Total observed order revenue."
+      - name: avg_order_value
+        description: "Average observed order value."
+      - name: avg_review_score
+        description: "Average review score for the customer's orders."
+      - name: latest_order_date
+        description: "Most recent order date."
+      - name: days_since_last_order
+        description: "Days since the latest observed order."
+      - name: customer_segment
+        description: "Derived segment for analytics use."
+      - name: primary_category
+        description: "Most frequently ordered category."
+      - name: primary_region
+        description: "Most frequently ordered region."
+  - name: mart_order_analytics
+    description: "Analytics-ready order mart with customer, review, and category benchmark context."
+    columns:
+      - name: order_id
+        description: "Order identifier."
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Customer name."
+      - name: product_category
+        description: "Ordered product category."
+      - name: order_amount
+        description: "Order amount."
+      - name: order_status
+        description: "Normalized order status."
+      - name: review_score
+        description: "Average review score across reviews associated with the order."
+      - name: review_count
+        description: "Number of reviews associated with the order."
+      - name: category_product_count
+        description: "Benchmark count of catalog products in the order category."

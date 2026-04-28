@@ -1,0 +1,82 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw Snowflake source objects loaded into SALES_DB.PUBLIC."
+    database: "SALES_DB"
+    schema: "PUBLIC"
+    tables:
+      - name: CUSTOMER_DETAILS
+        description: "Customer profile and membership attributes."
+        columns:
+          - name: CUSTOMER_NAME
+            tests:
+              - not_null
+              - unique
+          - name: MEMBERSHIP_TIER
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['Bronze', 'Silver', 'Gold', 'Platinum']
+          - name: CREDIT_SCORE
+            description: "Customer credit score from the source system."
+      - name: CUSTOMER_SALES
+        description: "Customer sales activity by product and region."
+        columns:
+          - name: CUSTOMER_ID
+            tests:
+              - not_null
+          - name: REGION
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['North', 'South', 'East', 'West']
+          - name: STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['Completed', 'Pending', 'Cancelled', 'Shipped']
+      - name: ORDER_REVIEWS
+        description: "Customer reviews associated with orders."
+        columns:
+          - name: REVIEW_ID
+            tests:
+              - not_null
+              - unique
+          - name: ORDER_ID
+            tests:
+              - not_null
+          - name: REVIEW_SCORE
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: [1, 2, 3, 4, 5]
+      - name: PRODUCT_CATALOG
+        description: "Product master data including pricing and inventory."
+        columns:
+          - name: PRODUCT_ID
+            tests:
+              - not_null
+              - unique
+          - name: PRODUCT_CATEGORY
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['Electronics', 'Home & Garden', 'Sports', 'Clothing', 'Books']
+      - name: SAMPLE_ORDERS
+        description: "Order-level transactional sample data."
+        columns:
+          - name: ORDER_ID
+            tests:
+              - not_null
+              - unique
+          - name: REGION
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['North', 'South', 'East', 'West']
+          - name: STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['Completed', 'Pending', 'Cancelled', 'Shipped']
